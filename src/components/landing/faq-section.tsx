@@ -6,27 +6,27 @@ import { ChevronDown } from "lucide-react";
 const faqs = [
   {
     question: "How does ContractSense protect my sensitive documents?",
-    answer: "We use AES-256 encryption for all documents at rest and TLS 1.3 for data in transit. Your contracts are stored in isolated, SOC 2 Type II certified infrastructure. Documents are automatically deleted after processing unless you choose to store them, and we never use your data to train our AI models."
+    answer: "Sign-in is handled by Clerk. Contract records use Supabase row-level security and uploaded files are stored in a private Supabase bucket. Files remain in your account until you delete the contract. Review the security and data handling terms of your own Clerk, Supabase, and Google AI accounts before uploading sensitive material."
   },
   {
     question: "What types of contracts can ContractSense analyze?",
-    answer: "ContractSense can analyze virtually any type of business contract including NDAs, service agreements, employment contracts, licensing agreements, lease agreements, partnership agreements, and more. We support PDF, DOCX, DOC, and 50+ other document formats."
+    answer: "The current workspace analyzes text-based PDF contracts up to 10 MB. Scanned PDFs without selectable text may not produce a usable review. Other file formats are not supported for analysis yet."
   },
   {
     question: "How accurate is the AI risk detection?",
-    answer: "Our AI has been trained on millions of contracts and achieves 92% accuracy in identifying high-risk clauses. The system is continuously improved based on feedback from legal professionals. We recommend using ContractSense as a powerful first-pass tool, with human review for critical decisions."
+    answer: "The app does not publish a measured accuracy benchmark. AI-generated clause labels and risk assessments can be incomplete or incorrect, so review the original contract and consult a qualified lawyer before making legal decisions."
   },
   {
     question: "Can I integrate ContractSense with my existing tools?",
-    answer: "Yes, ContractSense offers API access for Professional and Enterprise plans. We integrate with popular tools like DocuSign, Salesforce, HubSpot, Slack, and major document management systems. Enterprise customers can request custom integrations."
+    answer: "The current project is a self-hosted web app. It does not currently provide a public SDK, API, webhooks, or third-party integrations."
   },
   {
-    question: "What compliance certifications does ContractSense have?",
-    answer: "ContractSense is SOC 2 Type II certified, ISO 27001 compliant, and supports GDPR, HIPAA, and CCPA requirements. We offer Business Associate Agreements (BAA) for healthcare organizations and can provide detailed compliance documentation upon request."
+    question: "Does ContractSense provide legal advice?",
+    answer: "No. The generated report is an informational aid for first-pass review. It is not legal advice and does not replace review by a qualified lawyer."
   },
   {
-    question: "Is there a limit to how many contracts I can analyze?",
-    answer: "Starter plans include 50 contracts per month. Professional and Enterprise plans offer unlimited contract analysis. All plans include a 14-day free trial so you can test the platform with your actual contracts before committing."
+    question: "How does pricing work?",
+    answer: "Subscriptions and billing are not configured in this project yet. The current app requires configured Clerk, Supabase, and Google AI services to run."
   },
 ];
 
@@ -124,7 +124,9 @@ export function FaqSection() {
                 Everything you need to know about ContractSense. Can&apos;t find what you&apos;re looking for?
               </p>
               <a 
-                href="#" 
+                href="https://github.com/Yuval0402/contractsense-genai-main/issues"
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center gap-2 text-sm font-medium hover:underline underline-offset-4"
               >
                 Contact our team

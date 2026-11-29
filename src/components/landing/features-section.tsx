@@ -1,50 +1,57 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FileSearch, Brain, ShieldAlert, BookOpen, Scale, Lock } from "lucide-react";
+import {
+  FileSearch,
+  Brain,
+  ShieldAlert,
+  BookOpen,
+  MessageCircleQuestion,
+  FileDown,
+} from "lucide-react";
 
 const features = [
   {
     number: "01",
-    title: "Clause Extraction",
-    description: "Automatically identify and extract key clauses from any contract. Our AI recognizes over 150 clause types across jurisdictions.",
+    title: "PDF Clause Review",
+    description: "Upload a PDF up to 10 MB and get clauses identified and grouped for review.",
     icon: FileSearch,
     visual: "extract",
   },
   {
     number: "02",
-    title: "AI Contract Summaries",
-    description: "Get comprehensive contract summaries in seconds. Understand key terms, obligations, and deadlines at a glance.",
+    title: "Contract Summary",
+    description: "Get a plain-English overview of the contract and the main themes in its review.",
     icon: Brain,
     visual: "ai",
   },
   {
     number: "03",
     title: "Risk Detection",
-    description: "Identify high-risk clauses before they become problems. Get real-time alerts on liability, indemnification, and termination risks.",
+    description: "See high, medium, and low risk labels with a short explanation for each reviewed clause.",
     icon: ShieldAlert,
     visual: "risk",
   },
   {
     number: "04",
     title: "Plain-English Explanations",
-    description: "Complex legal jargon translated into clear, understandable language. Perfect for non-legal stakeholders.",
+    description: "Read a plain-English explanation and an action item alongside the original clause text.",
     icon: BookOpen,
     visual: "explain",
   },
   {
     number: "05",
-    title: "Negotiation Insights",
-    description: "Data-driven recommendations for contract negotiations. Know what&apos;s standard and where you can push back.",
-    icon: Scale,
-    visual: "negotiate",
+    title: "Ask About the Contract",
+    description: "Use the contract chat to ask questions grounded in relevant passages from your uploaded PDF.",
+    icon: MessageCircleQuestion,
+    visual: "chat",
   },
   {
     number: "06",
-    title: "Secure Document Handling",
-    description: "Enterprise-grade encryption and compliance. Your contracts are protected with bank-level security at every step.",
-    icon: Lock,
-    visual: "security",
+    title: "Downloadable Reports",
+    description: "Export the completed clause review and summary as a PDF report.",
+    icon: FileDown,
+    visual: "report",
   },
 ];
 
@@ -313,6 +320,10 @@ function AnimatedVisual({ type }: { type: string }) {
       return <NegotiateVisual />;
     case "security":
       return <SecurityVisual />;
+    case "chat":
+      return <AIVisual />;
+    case "report":
+      return <ExplainVisual />;
     default:
       return <ExtractVisual />;
   }

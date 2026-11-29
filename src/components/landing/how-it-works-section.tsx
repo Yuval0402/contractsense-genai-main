@@ -6,49 +6,35 @@ import { Upload, Cpu, FileText } from "lucide-react";
 const steps = [
   {
     number: "I",
-    title: "Upload Contract",
-    description: "Simply drag and drop your contract in any format. We support PDF, DOCX, and 50+ other file types.",
+    title: "Upload a PDF",
+    description: "Sign in to the workspace and upload one text-based PDF contract up to 10 MB.",
     icon: Upload,
-    code: `// Upload your contract
-const analysis = await contractSense.upload({
-  file: 'service-agreement.pdf',
-  language: 'auto-detect'
-})
-
-console.log('Contract uploaded:', analysis.id)`,
+    code: `Workspace
+  → Upload one PDF
+  → Maximum file size: 10 MB
+  → Analysis starts after upload`,
   },
   {
     number: "II",
-    title: "AI Analyzes Clauses",
-    description: "Our advanced AI engine processes the document, extracting clauses and identifying potential risks.",
+    title: "Review the clauses",
+    description: "Gemini extracts clauses, assigns high, medium, or low risk labels, and generates plain-English explanations and action items.",
     icon: Cpu,
-    code: `// AI processes the contract
-const results = await analysis.process({
-  extractClauses: true,
-  detectRisks: true,
-  compareToStandard: true
-})
-
-// 147 clauses identified
-// 3 high-risk items flagged`,
+    code: `Clause review
+  → Original clause text
+  → Risk level and explanation
+  → Plain-English summary
+  → Suggested action item`,
   },
   {
     number: "III",
-    title: "Receive Insights",
-    description: "Get a comprehensive report with risk scores, plain-English summaries, and actionable recommendations.",
+    title: "Ask and export",
+    description: "Read the completed report, export it as a PDF, or ask questions grounded in relevant contract passages.",
     icon: FileText,
-    code: `// Get comprehensive insights
-const report = await analysis.getReport()
-
-{
-  riskScore: 72,
-  clauses: 147,
-  recommendations: [
-    'Add liability cap to Section 8',
-    'Review indemnification scope',
-    'Clarify termination notice period'
-  ]
-}`,
+    code: `Contract report
+  → Executive summary
+  → Clause-by-clause findings
+  → Download report as PDF
+  → Ask questions about the contract`,
   },
 ];
 
@@ -175,7 +161,7 @@ export function HowItWorksSection() {
                   <div className="w-3 h-3 rounded-full bg-background/20" />
                   <div className="w-3 h-3 rounded-full bg-background/20" />
                 </div>
-                <span className="text-xs font-mono text-background/40">analyze.ts</span>
+                <span className="text-xs font-mono text-background/40">review-flow</span>
               </div>
 
               {/* Code content */}
@@ -211,7 +197,7 @@ export function HowItWorksSection() {
               {/* Status */}
               <div className="px-6 py-4 border-t border-background/10 flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                <span className="text-xs font-mono text-background/40">Analysis Ready</span>
+                <span className="text-xs font-mono text-background/40">Product flow preview</span>
               </div>
             </div>
           </div>

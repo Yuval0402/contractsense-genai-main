@@ -218,7 +218,7 @@ function createGeminiModel() {
     }
 
     return new ChatGoogleGenerativeAI({
-        model: process.env.GOOGLE_GEMINI_MODEL ?? "gemini-1.5-flash",
+        model: process.env.GOOGLE_GEMINI_MODEL ?? "gemini-3.8-flash",
         maxOutputTokens: 4096,
         temperature: 0.1,
     });

@@ -12,7 +12,7 @@ const DEFAULT_EMBEDDING_MODEL =
   process.env.GOOGLE_EMBEDDING_MODEL ?? "gemini-embedding-001";
 
 const DEFAULT_CHAT_MODEL =
-  process.env.GOOGLE_GEMINI_MODEL ?? "gemini-1.5-flash";
+  process.env.GOOGLE_GEMINI_MODEL ?? "gemini-3.8-flash";
 
 const googleProvider = createGoogleGenerativeAI({
   apiKey: process.env.GOOGLE_API_KEY,

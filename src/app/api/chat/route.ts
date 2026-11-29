@@ -50,13 +50,14 @@ export async function POST(request: Request) {
     const context = formatContext(contextChunks);
 
     const system = buildSystemPrompt(context);
-    const result = await withQuotaRetry(() =>
-      streamText({
-        model: createChatModel(),
-        system,
-        messages: modelMessages,
-      }),
-    );
+    // streamText returns a StreamTextResult immediately; the SDK manages
+    // retries for the model request through its maxRetries option.
+    const result = streamText({
+      model: createChatModel(),
+      system,
+      messages: modelMessages,
+      maxRetries: 2,
+    });
 
     const uiStream = result.toUIMessageStream();
 

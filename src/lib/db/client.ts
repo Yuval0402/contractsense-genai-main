@@ -32,12 +32,29 @@ function createDatabase(client: Sql) {
 
 const globalForDatabase = globalThis as typeof globalThis & DatabaseGlobals;
 
-export const sqlClient = globalForDatabase.__drizzleClient ?? createClient();
-export const db = globalForDatabase.__drizzleDb ?? createDatabase(sqlClient);
+function getDatabase() {
+  if (!globalForDatabase.__drizzleClient) {
+    globalForDatabase.__drizzleClient = createClient();
+  }
 
-if (process.env.NODE_ENV !== "production") {
-  globalForDatabase.__drizzleClient = sqlClient;
-  globalForDatabase.__drizzleDb = db;
+  if (!globalForDatabase.__drizzleDb) {
+    globalForDatabase.__drizzleDb = createDatabase(
+      globalForDatabase.__drizzleClient,
+    );
+  }
+
+  return globalForDatabase.__drizzleDb;
 }
+
+// Keep database configuration and client creation out of build-time module
+// evaluation. The connection is initialized on the first database operation.
+export const db = new Proxy({} as ReturnType<typeof createDatabase>, {
+  get(_target, property) {
+    const database = getDatabase();
+    const value = Reflect.get(database, property, database);
+
+    return typeof value === "function" ? value.bind(database) : value;
+  },
+});
 
 export type Database = typeof db;

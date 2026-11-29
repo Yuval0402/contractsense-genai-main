@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { SignInButton, SignUpButton, Show } from "@clerk/nextjs";
+import { SignUpButton, Show } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { AnimatedTetrahedron } from "./animated-tetrahedron";
@@ -61,8 +61,8 @@ export function CtaSection() {
                 </h2>
 
                 <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-xl">
-                  Join thousands of legal teams using ContractSense to review
-                  contracts faster and make smarter decisions.
+                  Review a PDF contract, understand the generated findings, and
+                  ask questions grounded in the document.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-start gap-4">
@@ -72,7 +72,7 @@ export function CtaSection() {
                         size="lg"
                         className="bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base rounded-full group"
                       >
-                        Start Analyzing Contracts
+                        Create an account
                         <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
                       </Button>
                     </SignUpButton>
@@ -90,30 +90,23 @@ export function CtaSection() {
                     </Button>
                   </Show>
                   <Show when="signed-out">
-                    <SignInButton>
-                      <Button
-                        size="lg"
-                        variant="outline"
-                        className="h-14 px-8 text-base rounded-full border-foreground/20 hover:bg-foreground/5"
-                      >
-                        Talk to sales
-                      </Button>
-                    </SignInButton>
-                  </Show>
-                  <Show when="signed-in">
                     <Button
                       size="lg"
                       variant="outline"
                       className="h-14 px-8 text-base rounded-full border-foreground/20 hover:bg-foreground/5"
                       asChild
                     >
-                      <Link href="/contracts">Go to contracts</Link>
+                      <a href="https://github.com/Yuval0402/contractsense-genai-main" target="_blank" rel="noreferrer">
+                        View the project
+                      </a>
                     </Button>
+                  </Show>
+                  <Show when="signed-in">
                   </Show>
                 </div>
 
                 <p className="text-sm text-muted-foreground mt-8 font-mono">
-                  14-day free trial. No credit card required.
+                  AI-generated findings are for informational review, not legal advice.
                 </p>
               </div>
 

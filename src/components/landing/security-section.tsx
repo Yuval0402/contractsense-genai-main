@@ -6,37 +6,42 @@ import { Shield, Lock, Eye, FileCheck, Server, Key } from "lucide-react";
 const securityFeatures = [
   {
     icon: Shield,
-    title: "SOC 2 Type II Certified",
-    description: "Independently audited security controls with continuous monitoring and compliance verification.",
+    title: "Clerk authentication",
+    description: "Clerk handles account sign-in and session tokens for the workspace.",
   },
   {
     icon: Lock,
-    title: "End-to-end encryption",
-    description: "AES-256 encryption for documents at rest and TLS 1.3 for all data in transit.",
+    title: "Row-level security",
+    description: "Database reads and writes run with the signed-in Clerk user context and Supabase row-level security policies.",
   },
   {
     icon: Eye,
-    title: "Privacy-first AI",
-    description: "Your documents are never used to train our models. Complete data isolation guaranteed.",
+    title: "Private document storage",
+    description: "Uploaded contracts are stored in the private Supabase documents bucket with per-user storage policies.",
   },
   {
     icon: FileCheck,
-    title: "Compliance ready",
-    description: "Full support for GDPR, HIPAA, and industry-specific compliance requirements.",
+    title: "Delete when needed",
+    description: "Delete a contract from the workspace to remove its stored file and database records.",
   },
   {
     icon: Server,
-    title: "Secure infrastructure",
-    description: "Hosted on enterprise-grade infrastructure with 99.99% uptime SLA.",
+    title: "Provider-managed infrastructure",
+    description: "The app relies on the hosting, security, and retention controls configured for your Clerk and Supabase projects.",
   },
   {
     icon: Key,
-    title: "Access controls",
-    description: "Granular role-based permissions and SSO integration for enterprise teams.",
+    title: "Contract-grounded chat",
+    description: "The chat retrieves relevant contract passages before generating a response.",
   },
 ];
 
-const certifications = ["SOC 2", "ISO 27001", "HIPAA", "GDPR", "CCPA", "BAA"];
+const securityControls = [
+  "Clerk sign-in",
+  "Supabase row-level security",
+  "Private document bucket",
+  "User-controlled deletion",
+];
 
 export function SecuritySection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -74,13 +79,14 @@ export function SecuritySection() {
               deserve protection.
             </h2>
             <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              Legal documents contain your most sensitive business information. 
-              Our enterprise-grade security ensures they stay protected at every step.
+              Contracts can contain sensitive information. This app uses Clerk authentication,
+              Supabase row-level security, and a private document bucket. Check the settings
+              and terms of your service providers before using real contracts.
             </p>
 
             {/* Certifications */}
             <div className="flex flex-wrap gap-3">
-              {certifications.map((cert, index) => (
+              {securityControls.map((cert, index) => (
                 <span
                   key={cert}
                   className={`px-4 py-2 border border-foreground/10 text-sm font-mono transition-all duration-500 hover:bg-foreground hover:text-background ${
